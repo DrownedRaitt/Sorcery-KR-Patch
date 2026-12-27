@@ -1,0 +1,6 @@
+* text=auto eol=lf
+ThirdParty.txt -text
+*.webp binary
+*.woff binary
+*.png binary
+*.ico binary

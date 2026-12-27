@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <circle cx="50" cy="50" r="47" fill="#102827" stroke="#e7bc77" stroke-width="2"/>
+  <circle cx="50" cy="50" r="33" stroke="#94afa2"/>
+  <g id="ray"><path d="M50 6 42 43 50 50Z" fill="#ecbf75"/><path d="M50 6 58 43 50 50Z" fill="#739b8b"/></g>
+  <g id="pair"><use href="#ray" transform="rotate(90 50 50)"/><use href="#ray" transform="rotate(180 50 50)"/><use href="#ray" transform="rotate(270 50 50)"/></g>
+  <g transform="translate(50 50) rotate(45) scale(.68) translate(-50 -50)"><use href="#ray"/><use href="#pair"/></g>
+  <circle cx="50" cy="50" r="6" fill="#ebc487" stroke="#123333" stroke-width="2.5"/>
+</svg>
