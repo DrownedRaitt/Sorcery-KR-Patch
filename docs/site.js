@@ -1,18 +1,38 @@
 (() => {
   'use strict';
-  const one = (selector, root = document) => root.querySelector(selector);
-  const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const mod = (n, size) => ((n % size) + size) % size;
 
+  const one = (selector, scope = document) => scope.querySelector(selector);
+  const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const plain = e => !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0;
+  const mod = (n, length) => (n + length) % length;
+  const useDialogs = typeof HTMLDialogElement !== 'undefined' && 'showModal' in HTMLDialogElement.prototype;
+  const links = all('a[href^="#"]');
   const nav = one('#nav');
   const menu = one('.menu');
-  const setMenu = on => {
-    nav.classList.toggle('open', on);
-    menu.setAttribute('aria-expanded', String(on));
-    menu.setAttribute('aria-label', on ? '목차 닫기' : '목차 열기');
-  };
-  menu.hidden = false;
+  const guides = all('#guides > section');
+  const cards = all('.film');
+  const games = all('.clip');
+  const cinema = one('#cinema');
+  const player = one('#player');
+  const neighbors = one('#neighbors');
+  const status = one('#playback-status');
+  const previewMode = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const connection = navigator.connection;
+  let active = null;
+  let pending = null;
+  let startup = 0;
+  let running = null;
+  let session = 0;
+  let previous = null;
+  let returning = false;
+
+  function setMenu(open) {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? '목차 닫기' : '목차 열기');
+  }
   nav.classList.add('enhanced');
+  menu.hidden = false;
   menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
   document.addEventListener('click', e => {
     if (!menu.contains(e.target)) setMenu(false);
@@ -26,185 +46,77 @@
   document.addEventListener('focusin', e => {
     if (!nav.contains(e.target) && !menu.contains(e.target)) setMenu(false);
   });
+  matchMedia('(max-width:780px)').addEventListener('change', () => setMenu(false));
 
-  const strip = one('.volume-nav');
-  const tabs = all('a', strip);
-  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
-  const select = index => {
-    tabs.forEach((tab, i) => {
-      const active = index === i;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      panels[i].hidden = !active;
-    });
-  };
-  strip.setAttribute('role', 'tablist');
-  tabs.forEach((tab, index) => {
-    const panel = panels[index];
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', panel.id);
-    panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tab.id);
-    panel.tabIndex = 0;
-    tab.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      select(index);
-      try { history.replaceState(null, '', tab.hash); } catch (_) { /* Local preview. */ }
-    });
-    tab.addEventListener('keydown', e => {
-      if (e.altKey || e.metaKey || e.ctrlKey) return;
-      let next;
-      switch (e.key) {
-        case 'ArrowLeft': next = mod(index - 1, tabs.length); break;
-        case 'ArrowRight': next = mod(index + 1, tabs.length); break;
-        case 'Home': next = 0; break;
-        case 'End': next = tabs.length - 1; break;
-        case ' ': next = index; break;
-        default: return;
-      }
-      e.preventDefault();
-      tabs[next].focus();
-      tabs[next].click();
-    });
-  });
-  const followHash = () => {
-    const index = tabs.findIndex(tab => tab.hash === location.hash);
-    if (index !== -1) select(index);
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && target.tagName === 'DETAILS') target.open = true;
-  };
-  select(0);
-  followHash();
-  addEventListener('hashchange', followHash);
-  all('a[href^="#"]').forEach(a => {
-    const target = document.getElementById(a.hash.slice(1));
-    if (target && target.tagName === 'DETAILS') a.addEventListener('click', () => { target.open = true; });
-  });
-
-  const heroLink = one('#hero-zoom');
-  const heroImage = one('#hero-img');
-  const keys = all('.scene-keys button');
-  const scenes = keys.map(key => {
-    const el = document.createElement('a');
-    const img = document.createElement('img');
-    el.href = 'assets/book-' + key.dataset.scene + '.webp';
-    img.alt = key.dataset.alt;
-    el.dataset.label = key.dataset.label;
-    el.appendChild(img);
-    return el;
-  });
-  let heroChoice = 0;
-  keys.forEach((key,index) => key.addEventListener('click', () => {
-    keys.forEach((btn,pos) => btn.setAttribute('aria-pressed', String(index === pos)));
-    heroChoice = index;
-    heroLink.href = heroImage.src = scenes[index].href;
-    heroLink.setAttribute('aria-label', key.getAttribute('aria-label') + ' 확대');
-    heroImage.alt = key.dataset.alt;
-    one('#scene-title').textContent = key.dataset.label;
-  }));
-  one('.scene-keys').hidden = false;
-
-  const viewer = one('#viewer');
-  const photo = one('#viewer-img');
-  const description = one('#viewer-desc');
-  const previous = one('#prev');
-  const next = one('#next');
-  const close = one('#viewer-close');
-  const full = one('#full-image');
-  let gallery = [];
-  let position = 0;
-  let originatingLink;
-  description.setAttribute('aria-live', 'polite');
-  function enlarge(i) {
-    position = mod(i, gallery.length);
-    const source = gallery[position];
-    const thumb = one('img', source);
-    const multiple = gallery.length > 1;
-    previous.hidden = next.hidden = !multiple;
-    full.href = photo.src = source.href;
-    photo.alt = thumb.alt;
-    description.textContent = multiple ? (source.dataset.label || thumb.alt.replace(' 실제 한글판 화면. ', ' · ')) + '  (' + (position + 1) + '/' + gallery.length + ')' : '한글 패치 설치 화면';
-  }
-  if (typeof viewer.showModal === 'function') {
-    all('a.zoom').forEach(link => {
-      link.setAttribute('aria-haspopup', 'dialog');
-      link.addEventListener('click', e => {
-        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-        e.preventDefault();
-        originatingLink = link;
-        const group = link.closest('.shots');
-        gallery = link === heroLink ? scenes : group ? all('.zoom', group) : [link];
-        enlarge(link === heroLink ? heroChoice : gallery.indexOf(link));
-        viewer.showModal();
-        close.focus({preventScroll:true});
-      });
-    });
-    close.addEventListener('click', () => viewer.close());
-    viewer.addEventListener('close', () => {
-      if (originatingLink) originatingLink.focus({preventScroll:true});
-      photo.removeAttribute('src');
-    });
-    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
-    viewer.addEventListener('keydown', e => {
-      if (e.metaKey || e.ctrlKey || e.altKey || gallery.length < 2) return;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        enlarge(position + (e.key === 'ArrowLeft' ? -1 : 1));
-      }
-    });
-    previous.addEventListener('click', () => enlarge(position - 1));
-    next.addEventListener('click', () => enlarge(position + 1));
-  }
-
-  all('.shots').forEach(group => {
-    const figures = all('figure', group);
-    if (figures.length < 2) return;
-    const controls = document.createElement('div');
-    controls.className = 'photo-nav';
-    const status = document.createElement('span');
-    status.className = 'sr-only';
-    status.setAttribute('aria-live', 'polite');
-    status.setAttribute('aria-atomic', 'true');
-    let current = 0;
-    const show = i => {
-      current = mod(i, figures.length);
-      figures.forEach((f, index) => {
-        f.hidden = index !== current;
-        f.setAttribute('role', 'figure');
-      });
-      status.textContent = (current + 1) + ' / ' + figures.length + ' ' + one('figcaption', figures[current]).textContent;
-    };
-    for (const [direction, label] of [[-1, '이전 화면'], [1, '다음 화면']]) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-label', group.dataset.book + '편 ' + label);
-      button.appendChild(one('svg', next).cloneNode(true));
-      button.addEventListener('click', () => show(current + direction));
-      controls.appendChild(button);
+  // Internal links keep their original hashes, including links to individual FAQ answers.
+  const guideLinks = links.filter(a => guides.some(g => a.hash === '#' + g.id));
+  function setGuide(section) {
+    guides.forEach(g => { g.hidden = g !== section; });
+    for (const a of guideLinks) {
+      const on = section && a.hash === '#' + section.id;
+      if (a.closest('.quick')) {
+        a.setAttribute('aria-controls', a.hash.slice(1));
+        a.setAttribute('aria-expanded', String(Boolean(on)));
+      } else if (on) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
     }
-    show(0);
-    group.classList.add('enhanced');
-    group.append(controls, status);
+  }
+  function followHash(initial = false) {
+    const hash = location.hash.slice(1);
+    const target = document.getElementById(hash);
+    const section = target?.closest('#guides > section');
+    setGuide(section);
+    if (!target) return;
+    let point = target;
+    if (section) {
+      const detail = target.closest('details');
+      if (detail) detail.open = true;
+      if (section === target) point = one('#guide');
+      if (!initial) (detail ? one('summary',detail) : section).focus({preventScroll:true});
+    } else if (target.id === 'guide' && !initial) {
+      one('.quick a').focus({preventScroll:true});
+    }
+    point.scrollIntoView({block:'start', behavior:initial ? 'instant' : 'auto'});
+  }
+  for (const a of links) a.addEventListener('click', e => {
+    if (!plain(e) || e.defaultPrevented) return;
+    if (a.id === 'get-patch' && useDialogs) return;
+    const target = document.getElementById(a.hash.slice(1));
+    if (!target) return;
+    if (a.closest('dialog')?.open) dismiss(a.closest('dialog'));
+    setMenu(false);
+    if (a.closest('.quick') && !target.hidden) {
+      e.preventDefault();
+      if (location.hash === '#guide') followHash();
+      else location.hash = 'guide';
+    } else if (location.hash === a.hash) {
+      e.preventDefault();
+      followHash();
+    } else if (target.closest('#guides')) {
+      setGuide(target.closest('#guides > section'));
+    }
   });
+  addEventListener('hashchange', () => followHash());
+  followHash(true);
 
-  const toast = one('#notice');
+  // Keep the original copy controls. With no clipboard permission, select the text.
+  const notice = one('#notice');
   let timer;
   function notify(message) {
     clearTimeout(timer);
-    toast.hidden = false;
-    toast.textContent = message;
-    timer = setTimeout(() => { toast.hidden = true; }, 3000);
+    notice.textContent = message;
+    notice.hidden = false;
+    timer = setTimeout(() => { notice.hidden = true; }, 3000);
   }
-  all('button[data-copy]').forEach(button => {
+  for (const button of all('button[data-copy]')) {
     const value = document.getElementById(button.dataset.copy);
-    if (!value) return;
+    if (!value) continue;
     button.hidden = false;
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(value.textContent);
         notify((value.id === 'hash' ? 'ZIP 검증값을' : '저장 경로를') + ' 복사했습니다.');
-      } catch (_) {
+      } catch {
         const range = document.createRange();
         range.selectNodeContents(value);
         const selection = window.getSelection();
@@ -213,5 +125,170 @@
         notify('선택한 내용을 직접 복사해 주세요.');
       }
     });
+  }
+
+  // All films are ordinary MP4 links too, so they still open without dialog support.
+  if (!useDialogs) return;
+  function show(dialog, from) {
+    previous = from;
+    cancelPreview();
+    setMenu(false);
+    dialog.showModal();
+    one('[data-close]', dialog).focus({preventScroll:true});
+  }
+  function dismiss(dialog) {
+    if (!dialog.open) return;
+    if (dialog === cinema) {
+      ++session;
+      running = null;
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+      one('#media-link').removeAttribute('href');
+    }
+    if (dialog.id === 'viewer') one('#viewer-img').removeAttribute('src');
+    // A closing dialog can expose a card under a stationary pointer.
+    returning = true;
+    dialog.close();
+    previous?.focus({preventScroll:true});
+    previous = null;
+    requestAnimationFrame(() => { returning = false; });
+  }
+  for (const dialog of all('dialog')) {
+    one('[data-close]', dialog).addEventListener('click', () => dismiss(dialog));
+    dialog.addEventListener('cancel', e => { e.preventDefault(); dismiss(dialog); });
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismiss(dialog);
+    });
+  }
+  const download = one('#get-patch');
+  download.setAttribute('aria-haspopup','dialog');
+  download.addEventListener('click', e => {
+    if (!plain(e)) return;
+    e.preventDefault();
+    show(one('#paused'), download);
   });
+  const installImage = one('.installer-art .zoom');
+  installImage.setAttribute('aria-haspopup','dialog');
+  installImage.addEventListener('click', e => {
+    if (!plain(e)) return;
+    e.preventDefault();
+    one('#viewer-img').src = installImage.href;
+    show(one('#viewer'), installImage);
+  });
+
+  function canPreview() {
+    return previewMode.matches && !connection?.saveData &&
+      !['slow-2g','2g'].includes(connection?.effectiveType);
+  }
+  function cancelPreview() {
+    clearTimeout(startup);
+    pending = null;
+    if (!active) return;
+    const {link, video, progress} = active;
+    active = null;
+    progress?.cancel();
+    video.pause();
+    link.classList.remove('running');
+    // Abort outstanding network ranges, especially when moving rapidly across the grid.
+    video.removeAttribute('src');
+    video.load();
+  }
+  function updatePreviewMode() {
+    cancelPreview();
+    document.documentElement.classList.toggle('can-preview', canPreview());
+  }
+  updatePreviewMode();
+  previewMode.addEventListener('change', updatePreviewMode);
+  connection?.addEventListener?.('change', updatePreviewMode);
+  // Animate the thin progress rule on the compositor. No frame-by-frame JS in the playback path.
+  function runProgress(job) {
+    const {video, track} = job;
+    if (!track.animate || !Number.isFinite(video.duration)) return;
+    job.progress ??= track.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+      {duration:video.duration*1000, iterations:Infinity});
+    job.progress.currentTime = video.currentTime*1000;
+    job.progress.play();
+  }
+  function startPreview(link) {
+    if (!canPreview() || document.hidden || one('dialog[open]') || pending !== link) return;
+    pending = null;
+    const video = one('video', link);
+    const job = {link, video, track:one('.track',link), progress:null};
+    active = job;
+    video.muted = true;
+    video.src = link.dataset.preview;
+    video.play().catch(() => { if (active === job) cancelPreview(); });
+  }
+  const visible = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting && (entry.target === active?.link || entry.target === pending)) cancelPreview();
+    }
+  }) : null;
+  for (const link of cards) {
+    const video = one('video', link);
+    visible?.observe(link);
+    link.addEventListener('pointerenter', e => {
+      if (returning || e.pointerType !== 'mouse' || !canPreview() || one('dialog[open]')) return;
+      cancelPreview();
+      pending = link;
+      startup = setTimeout(() => startPreview(link), 135);
+    });
+    for (const type of ['pointerleave','pointercancel']) link.addEventListener(type, () => {
+      if (active?.link === link || pending === link) cancelPreview();
+    });
+    video.addEventListener('playing', () => {
+      if (video !== active?.video || one('dialog[open]')) { video.pause(); return; }
+      link.classList.add('running');
+      runProgress(active);
+    });
+    video.addEventListener('waiting', () => { if (active?.video === video) active.progress?.pause(); });
+    video.addEventListener('error', () => { if (video === active?.video) cancelPreview(); });
+  }
+
+  function playAt(at) {
+    const job = ++session;
+    status.hidden = true;
+    player.currentTime = at;
+    player.play().catch(error => {
+      if (session === job && cinema.open && error.name !== 'AbortError') status.hidden = false;
+    });
+  }
+  function play(link, at = 0) {
+    const movie = link.href.split('#')[0];
+    if (!cinema.open) show(cinema, link);
+    running = link;
+    one('#film-name').textContent = link.dataset.name;
+    one('#film-caption').textContent = link.dataset.description || '';
+    one('#media-link').href = movie;
+    neighbors.hidden = !games.includes(link);
+    cinema.classList.toggle('intro-only', neighbors.hidden);
+    player.src = movie;
+    playAt(at);
+  }
+  for (const link of cards) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', e => {
+      if (!plain(e)) return;
+      e.preventDefault();
+      const following = e.detail > 0 && active?.link === link && link.classList.contains('running');
+      play(link, following ? active.video.currentTime : 0);
+    });
+  }
+  function changeClip(step) {
+    const i = games.indexOf(running);
+    if (i !== -1) play(games[mod(i + step, games.length)]);
+  }
+  one('#restart').addEventListener('click', () => playAt(0));
+  one('#back-clip').addEventListener('click', () => changeClip(-1));
+  one('#next-clip').addEventListener('click', () => changeClip(1));
+  player.addEventListener('playing', () => { status.hidden = true; });
+  player.addEventListener('error', () => {
+    if (cinema.open && player.hasAttribute('src')) status.hidden = false;
+  });
+  function sleepPlayers() { cancelPreview(); player.pause(); }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sleepPlayers(); });
+  window.addEventListener('pagehide', sleepPlayers);
 })();

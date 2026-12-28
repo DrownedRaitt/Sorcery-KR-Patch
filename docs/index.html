@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#0b201f">
-  <meta name="description" content="소서리! 1~4편 Steam판 비공식 한글 패치. 실제 한글판 화면과 설치 방법, 편 간 저장을 이어 가는 법을 안내합니다.">
+  <meta name="description" content="소서리! 1~4편 Steam판 비공식 한글 패치. 프롤로그와 한글판 플레이 영상을 보고 설치와 저장 계승 방법을 확인하세요.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="소서리! 1~4편 한글 패치">
   <meta property="og:description" content="샤무탄티 구릉지에서 왕들의 왕관까지. 네 편의 모험을 우리말로 만나 보세요.">
-  <meta property="og:image" content="https://drownedraitt.github.io/Sorcery-KR-Patch/assets/book-3-1.webp">
+  <meta property="og:image" content="https://drownedraitt.github.io/Sorcery-KR-Patch/posters/atlas-1.webp">
   <meta property="og:image:width" content="816">
   <meta property="og:image:height" content="612">
-  <meta property="og:image:alt" content="소서리! 3편 한글판에서 다섯 개의 푸른 깃발 사이에 선 모험가의 말">
+  <meta property="og:image:alt" content="한글로 지명이 적힌 샤무탄티 구릉지 지도 위에 떠오른 소서리 로고">
   <meta property="og:url" content="https://drownedraitt.github.io/Sorcery-KR-Patch/">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self' data:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; connect-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="canonical" href="https://drownedraitt.github.io/Sorcery-KR-Patch/">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
   <title>소서리! 1~4편 한글 패치 · Sorcery! Korean Patch</title>
+  <link rel="canonical" href="https://drownedraitt.github.io/Sorcery-KR-Patch/">
   <link rel="icon" type="image/svg+xml" href="assets/compass.svg">
-  <link rel="preload" href="assets/expedition-kr.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/book-3-1.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="preload" href="posters/atlas-1.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=2ff6eb7d8dc5">
+  <script defer src="site.js?v=98f27b9a8d30"></script>
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
@@ -41,6 +41,19 @@
     <path fill="#13312d" stroke="none" d="M32 9V32H9l18-3 5 3-3-5zM32 55V32H55l-18 3-5-3 3 5z"/>
     <circle cx="32" cy="32" r="3.8" fill="#102824"/>
   </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.5 3.5a.65.65 0 0 1 1-.5L21 11.4a.72.72 0 0 1 0 1.2L7.5 21a.65.65 0 0 1-1-.5Z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13-1a5.3 5.3 0 0 1 0 8m3-11a9.25 9.25 0 0 1 0 14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2ZM12 6v15"/></symbol>
+  <symbol id="i-faq" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.6 2.3A2 2 0 0 0 12 13v.5m0 3v.1"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 6 8 7 8-7"/></symbol>
+  <symbol id="i-rose" viewBox="0 0 400 400">
+    <circle cx="200" cy="200" r="173"/><circle cx="200" cy="200" r="156" stroke-dasharray="1 4" stroke-width="5"/>
+    <circle cx="200" cy="200" r="144"/><circle cx="200" cy="200" r="96"/>
+    <path d="M200 4 226 174 396 200 226 226 200 396 174 226 4 200 174 174Z"/>
+    <path d="M60 60 200 166 340 60 234 200 340 340 200 234 60 340 166 200Z"/>
+    <path d="M4 200H396M200 4V396M60 60 340 340M60 340 340 60"/>
+  </symbol>
 </svg>
 <header id="top">
   <div class="wrap header-inside">
@@ -53,146 +66,120 @@
       <a href="#report">문제 제보</a>
     </nav>
     <a class="mini-link" href="https://github.com/DrownedRaitt/Sorcery-KR-Patch" lang="en">GitHub<svg aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button class="menu" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span></button>
+    <button class="menu" type="button" aria-label="목차 열기" aria-expanded="false" aria-controls="nav" hidden><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="content">
-<section class="hero" aria-labelledby="main-title">
-  <div class="windrose" aria-hidden="true"><svg><use href="#i-compass"/></svg></div>
-  <div class="wrap hero-inside">
-    <div class="hero-copy">
-      <p class="eyebrow gold hero-eyebrow" lang="en">A KOREAN FAN TRANSLATION</p>
-      <h1 id="main-title"><span>소서리!</span><span>한글 패치</span></h1>
-      <p class="hero-note">샤무탄티 구릉지에서 왕들의 왕관까지.<br>네 편의 모험을 우리말로 만나 보세요.</p>
-      <div class="hero-actions">
-        <a class="button gold-button" href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/releases/download/v1.0.0/Sorcery-KR-Patch-v1.0.0.zip"><svg aria-hidden="true"><use href="#i-download"/></svg>한글 패치 받기</a>
-        <a class="text-link" href="#install">설치 방법 <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+  <section class="hero" aria-labelledby="main-title">
+    <div class="wrap hero-inside">
+      <svg class="rose" aria-hidden="true"><use href="#i-rose"/></svg>
+      <div class="hero-copy">
+        <p lang="en" class="kicker">A KOREAN FAN TRANSLATION</p>
+        <h1 id="main-title">소서리! <span>한글 패치</span></h1>
+        <p class="hero-note">샤무탄티 구릉지에서 왕들의 왕관까지.<br>네 편의 모험을 우리말로 만나 보세요.</p>
+        <div class="hero-actions">
+          <a class="button gold-button" id="get-patch" href="#download"><svg aria-hidden="true"><use href="#i-download"/></svg>한글 패치 받기</a>
+          <a class="text-link" href="#install">설치 방법 <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+        <p class="file-summary">1~4편 통합<span lang="en">Steam</span><span>Windows 64비트</span></p>
       </div>
-      <p class="file-summary">v1.0.0<span>64.1 MB</span><span>Steam · Windows 64비트</span></p>
+      <div class="intro">
+        <div class="intro-frame">
+          <a class="film" id="prologue" href="media/prologue.mp4" data-preview="hover/prologue.mp4" data-name="프롤로그" aria-label="프롤로그 소리와 함께 크게 재생">
+            <span class="still">
+              <img id="intro-cover" alt="샤무탄티 구릉지 지도 위의 스티브 잭슨 소서리 로고" src="posters/atlas-1.webp" width="816" height="612" fetchpriority="high">
+              <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+              <span class="film-banner"><i class="round"><svg aria-hidden="true"><use href="#i-play"/></svg></i>프롤로그 <span class="time">0:55</span></span>
+              <span class="track" aria-hidden="true"></span>
+            </span>
+          </a>
+        </div>
+      </div>
     </div>
-    <div class="showcase" aria-label="한글판 대표 장면" role="group">
-      <div class="picture">
-        <a class="zoom" id="hero-zoom" href="assets/book-3-1.webp" aria-label="지도 화면 확대">
-          <img id="hero-img" src="assets/book-3-1.webp" width="816" height="612" fetchpriority="high" alt="지도 위에서 다섯 개의 푸른 깃발 사이에 선 모험가의 말">
-          <span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span>
+    <a class="seal" href="#journey" aria-label="한글판 둘러보기로 이동"><svg aria-hidden="true"><use href="#i-compass"/></svg></a>
+  </section>
+  <section id="journey" class="paper gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="gallery-heading">
+        <div>
+          <p lang="en" class="kicker">GAMEPLAY</p>
+          <h2 id="gallery-title">한글판 둘러보기</h2>
+        </div>
+        <p class="hint"><svg aria-hidden="true"><use href="#i-sound"/></svg><span class="mouse">마우스를 올리면 무음으로, 클릭하면 소리와 함께 재생됩니다.</span><span class="touch">영상을 누르면 소리와 함께 크게 볼 수 있습니다.</span></p>
+      </div>
+      <div class="films">
+        <a class="film clip" href="media/worlds.mp4" data-preview="hover/worlds.mp4" data-name="당신이 여행하는 세계" data-description="샤무탄티 구릉지에서 맘팡까지, 네 편의 지도가 펼쳐집니다." aria-label="당신이 여행하는 세계 · 1:23 소리와 함께 크게 재생">
+          <span class="still">
+            <img src="posters/worlds.webp" width="480" height="360" alt="카레를 가로지르는 강 양쪽에 펼쳐진 시가지" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="time">1:23</span></span>
+            <span class="track" aria-hidden="true"></span>
+          </span>
+          <span class="clip-name">당신이 여행하는 세계</span>
+        </a>
+        <a class="film clip" href="media/map-733.mp4" data-preview="hover/map-733.mp4" data-name="선택의 갈림길" data-description="다섯 갈래 길 중 시장을 골라 이동합니다." aria-label="선택의 갈림길 · 0:16 소리와 함께 크게 재생">
+          <span class="still">
+            <img src="posters/map-733.webp" width="480" height="360" alt="카레에서 청동상, 도박장, 시장, 골목길, 광장을 가리키는 깃발" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="time">0:16</span></span>
+            <span class="track" aria-hidden="true"></span>
+          </span>
+          <span class="clip-name">선택의 갈림길</span>
+        </a>
+        <a class="film clip" href="media/dialogue.mp4" data-preview="hover/dialogue.mp4" data-name="대화와 선택" data-description="낯선 노인의 제안을 받아들일까요?" aria-label="대화와 선택 · 0:18 소리와 함께 크게 재생">
+          <span class="still">
+            <img src="posters/dialogue.webp" width="480" height="360" alt="게임의 이름을 알려 주는 노인과 두 가지 대답" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="time">0:18</span></span>
+            <span class="track" aria-hidden="true"></span>
+          </span>
+          <span class="clip-name">대화와 선택</span>
+        </a>
+        <a class="film clip" href="media/spell-726.mp4" data-preview="hover/spell-726.mp4" data-name="주문 시전" data-description="HOW의 마지막 글자를 바꿔 HOT을 시전합니다." aria-label="주문 시전 · 0:35 소리와 함께 크게 재생">
+          <span class="still">
+            <img src="posters/spell-726.webp" width="480" height="360" alt="밤하늘에서 H와 O를 고르고 마지막 별을 찾는 모습" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="time">0:35</span></span>
+            <span class="track" aria-hidden="true"></span>
+          </span>
+          <span class="clip-name">주문 시전</span>
+        </a>
+        <a class="film clip" href="media/battle.mp4" data-preview="hover/battle.mp4" data-name="전투" data-description="검을 앞으로 밀어 공격의 세기를 정합니다." aria-label="전투 · 0:10 소리와 함께 크게 재생">
+          <span class="still">
+            <img src="posters/battle.webp" width="480" height="360" alt="검을 내리친 순간 두 상대의 공격력과 피해량" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="time">0:10</span></span>
+            <span class="track" aria-hidden="true"></span>
+          </span>
+          <span class="clip-name">전투</span>
+        </a>
+        <a class="film clip" href="media/stones.mp4" data-preview="hover/stones.mp4" data-name="스윈들스톤" data-description="호가를 올리고 서로의 주사위를 공개합니다." aria-label="스윈들스톤 · 0:19 소리와 함께 크게 재생">
+          <span class="still">
+            <img src="posters/stones.webp" width="480" height="360" alt="노인과 마주 앉은 탁자 위의 주사위와 호가" loading="lazy" decoding="async">
+            <video muted loop playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+            <span class="stamp"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="time">0:19</span></span>
+            <span class="track" aria-hidden="true"></span>
+          </span>
+          <span class="clip-name">스윈들스톤</span>
         </a>
       </div>
-      <div class="scene-select">
-        <p id="scene-title" aria-live="polite">3편 · 바클랜즈의 갈림길</p>
-        <div class="scene-keys" role="group" aria-label="대표 장면 바꾸기" hidden>
-          <button type="button" data-scene="3-1" data-label="3편 · 바클랜즈의 갈림길" data-alt="지도 위에서 다섯 개의 푸른 깃발 사이에 선 모험가의 말" aria-label="지도 화면" aria-pressed="true">지도</button>
-          <button type="button" data-scene="1-1" data-label="1편 · 가장 유용한 여섯 주문" data-alt="한글로 옮긴 주문서의 두 쪽과 여섯 가지 주문 기호" aria-label="주문서 화면" aria-pressed="false">주문서</button>
-          <button type="button" data-scene="2-2" data-label="2편 · 스윈들스톤" data-alt="손에 든 주사위를 보고 한글로 콜을 외치는 대국 상대" aria-label="주사위 화면" aria-pressed="false">주사위</button>
-          <button type="button" data-scene="4-1" data-label="4편 · 검을 맞댄 순간" data-alt="검을 들고 괴물에 맞서는 주인공과 한글 전투 화면" aria-label="전투 화면" aria-pressed="false">전투</button>
-        </div>
-      </div>
     </div>
-  </div>
-  <a class="journey-jump" href="#journey" aria-label="한글판 둘러보기로 이동"><svg aria-hidden="true"><use href="#i-compass"/></svg></a>
-</section>
-<section class="paper chapter section" id="journey" aria-labelledby="chapter-title">
-  <div class="wrap">
-    <div class="center section-title">
-      <span class="kicker" lang="en">THE FOUR BOOKS</span>
-      <h2 id="chapter-title">한글판 둘러보기</h2>
-      <p>한 권씩 펼쳐 실제 게임 화면을 살펴보세요.</p>
+  </section>
+  <nav class="quick" id="guide" aria-label="패치 이용 안내">
+    <div class="wrap">
+      <a href="#install"><svg aria-hidden="true"><use href="#i-download"/></svg>설치 방법<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a href="#save"><svg aria-hidden="true"><use href="#i-book"/></svg>저장과 계승<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a href="#help"><svg aria-hidden="true"><use href="#i-faq"/></svg>자주 묻는 질문<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a href="#report"><svg aria-hidden="true"><use href="#i-mail"/></svg>문제 제보<svg aria-hidden="true"><use href="#i-next"/></svg></a>
     </div>
-    <div class="volume-nav" aria-label="편 선택">
-      <a href="#book-1" id="select-1"><i aria-hidden="true">I</i><span><b class="sr-only">1편 </b>샤무탄티 구릉지</span></a>
-      <a href="#book-2" id="select-2"><i aria-hidden="true">II</i><span><b class="sr-only">2편 </b>함정의 항구도시 카레</span></a>
-      <a href="#book-3" id="select-3"><i aria-hidden="true">III</i><span><b class="sr-only">3편 </b>일곱 뱀</span></a>
-      <a href="#book-4" id="select-4"><i aria-hidden="true">IV</i><span><b class="sr-only">4편 </b>왕들의 왕관</span></a>
-    </div>
-    <div class="volumes">
-      <article class="volume" id="book-1" aria-labelledby="title-1">
-        <div class="story">
-          <div class="book-id"><i>BOOK I</i><span></span></div>
-          <h3 id="title-1">샤무탄티 구릉지</h3>
-          <p class="edition" lang="en">The Shamutanti Hills</p>
-          <p>아날랜드의 성문 너머로 길이 갈라집니다. 한정된 식량과 금화를 챙겨 샤무탄티 구릉지로 향하세요. 길에서 만나는 사람을 믿을지, 검을 뽑을지, 주문을 걸지는 당신에게 달렸습니다.</p>
-          <p class="translation">지도 위의 깃발부터 주문서의 삽화 속 글씨까지 한글로 읽을 수 있습니다.</p>
-          <a class="text-link" href="https://store.steampowered.com/app/411000/" aria-label="Steam에서 1·2편 합본 보기">Steam에서 1·2편 합본 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-        </div>
-        <div class="shots" data-book="1">
-          <figure class="shot">
-            <a href="assets/book-1-1.webp" class="zoom" aria-label="1편 주문서에 적힌 가장 유용한 여섯 주문 확대"><img src="assets/book-1-1.webp" width="816" height="612" alt="1편 실제 한글판 화면. 주문서에 적힌 가장 유용한 여섯 주문" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>주문서에 적힌 가장 유용한 여섯 주문</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/book-1-2.webp" class="zoom" aria-label="1편 아날랜드 북쪽 통로에서 카레까지 이어지는 샤무탄티 구릉지 확대"><img src="assets/book-1-2.webp" width="816" height="612" alt="1편 실제 한글판 화면. 아날랜드 북쪽 통로에서 카레까지 이어지는 샤무탄티 구릉지" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>아날랜드 북쪽 통로에서 카레까지 이어지는 샤무탄티 구릉지</figcaption>
-          </figure>
-        </div>
-      </article>
-      <article class="volume" id="book-2" aria-labelledby="title-2">
-        <div class="story">
-          <div class="book-id"><i>BOOK II</i><span></span></div>
-          <h3 id="title-2">함정의 항구도시 카레</h3>
-          <p class="edition" lang="en">Kharé – Cityport of Traps</p>
-          <p>도시로 들어가기는 쉽지만, 북문으로 나가는 일은 다릅니다. 골목의 낙서와 선술집의 소문, 주사위 상대가 무심코 건넨 말 한마디에도 귀를 기울이세요.</p>
-          <p class="translation">말장난과 수수께끼의 단서를 문맥에 맞게 옮겼습니다. 주사위 대국의 짧은 말풍선도 손봤습니다.</p>
-          <a class="text-link" href="https://store.steampowered.com/app/411000/" aria-label="Steam에서 1·2편 합본 보기">Steam에서 1·2편 합본 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-        </div>
-        <div class="shots" data-book="2">
-          <figure class="shot">
-            <a href="assets/book-2-1.webp" class="zoom" aria-label="2편 카레의 도박장에 들어선 순간 확대"><img src="assets/book-2-1.webp" width="816" height="612" alt="2편 실제 한글판 화면. 카레의 도박장에 들어선 순간" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>카레의 도박장에 들어선 순간</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/book-2-2.webp" class="zoom" aria-label="2편 스윈들스톤의 대화와 주사위 확대"><img src="assets/book-2-2.webp" width="816" height="612" alt="2편 실제 한글판 화면. 스윈들스톤의 대화와 주사위" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>스윈들스톤의 대화와 주사위</figcaption>
-          </figure>
-        </div>
-      </article>
-      <article class="volume" id="book-3" aria-labelledby="title-3">
-        <div class="story">
-          <div class="book-id"><i>BOOK III</i><span></span></div>
-          <h3 id="title-3">일곱 뱀</h3>
-          <p class="edition" lang="en">The Seven Serpents</p>
-          <p>일곱 뱀이 당신의 소식을 전하러 떠났습니다. 황야의 어느 쪽을 먼저 살펴볼까요? 지나온 길조차 시간이 달라지면 전혀 다른 모습으로 나타납니다.</p>
-          <p class="translation">시간과 지형, 소지품에 따라 이어지는 문장을 대조했습니다. 왕의 전갈은 큰 글씨로도 읽을 수 있습니다.</p>
-          <a class="text-link" href="https://store.steampowered.com/app/445040/" aria-label="Steam에서 3편 보기">Steam에서 3편 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-        </div>
-        <div class="shots" data-book="3">
-          <figure class="shot">
-            <a href="assets/book-3-1.webp" class="zoom" aria-label="3편 황야를 가로지르는 방향 깃발 확대"><img src="assets/book-3-1.webp" width="816" height="612" alt="3편 실제 한글판 화면. 황야를 가로지르는 방향 깃발" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>황야를 가로지르는 방향 깃발</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/book-3-2.webp" class="zoom" aria-label="3편 밤하늘의 글자를 이어 주문을 만드는 장면 확대"><img src="assets/book-3-2.webp" width="816" height="612" alt="3편 실제 한글판 화면. 밤하늘의 글자를 이어 주문을 만드는 장면" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>밤하늘의 글자를 이어 주문을 만드는 장면</figcaption>
-          </figure>
-        </div>
-      </article>
-      <article class="volume" id="book-4" aria-labelledby="title-4">
-        <div class="story">
-          <div class="book-id"><i>BOOK IV</i><span></span></div>
-          <h3 id="title-4">왕들의 왕관</h3>
-          <p class="edition" lang="en">The Crown of Kings</p>
-          <p>눈앞에 대마법사의 요새가 있습니다. 경비를 어떻게 지나칠까요? 오래전 배운 주문이나 지난 여정에서 얻은 물건 하나가 왕관에 이르는 길을 열어 줄지도 모릅니다.</p>
-          <p class="translation">앞선 여정에서 가져온 정보와 결말의 갈래를 살폈습니다. 같은 PC에서 3편의 기록을 이어받을 수 있습니다.</p>
-          <a class="text-link" href="https://store.steampowered.com/app/504800/" aria-label="Steam에서 4편 보기">Steam에서 4편 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-        </div>
-        <div class="shots" data-book="4">
-          <figure class="shot">
-            <a href="assets/book-4-1.webp" class="zoom" aria-label="4편 검을 뽑고 맞서는 전투 화면 확대"><img src="assets/book-4-1.webp" width="816" height="612" alt="4편 실제 한글판 화면. 검을 뽑고 맞서는 전투 화면" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>검을 뽑고 맞서는 전투 화면</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="assets/book-4-2.webp" class="zoom" aria-label="4편 맘팡의 탑 안에서 다음 행동을 정하는 장면 확대"><img src="assets/book-4-2.webp" width="816" height="612" alt="4편 실제 한글판 화면. 맘팡의 탑 안에서 다음 행동을 정하는 장면" loading="lazy"><span><svg aria-hidden="true"><use href="#i-zoom"/></svg></span></a>
-            <figcaption>맘팡의 탑 안에서 다음 행동을 정하는 장면</figcaption>
-          </figure>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="dark section install" id="install" aria-labelledby="install-title">
+  </nav>
+  <div id="guides">
+<section tabindex="-1" class="dark section install" id="install" aria-labelledby="install-title">
   <div class="wrap">
     <div class="section-title">
       <span class="kicker" lang="en">PREPARATIONS</span>
       <h2 id="install-title">설치 방법</h2>
-      <p>원본은 그대로 두고, 선택한 편만 별도 폴더에 설치합니다.</p>
+      <p>기존 v1.0.0 설치 안내입니다. 선택한 편만 별도 폴더에 설치합니다.</p>
     </div>
     <div class="steps-area">
       <div>
@@ -210,9 +197,8 @@
     </div>
     <div class="download-box" id="download">
       <div class="download-top">
-        <div><h3>소서리! 1~4편 통합 패치</h3>
-          <p><a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/releases/tag/v1.0.0">v1.0.0 · 변경 기록</a><span>ZIP · 64.1 MB</span></p></div>
-        <a class="button gold-button" href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/releases/download/v1.0.0/Sorcery-KR-Patch-v1.0.0.zip"><svg aria-hidden="true"><use href="#i-download"/></svg>한글 패치 받기</a>
+        <div><h3>한글 패치 배포 일시 중지</h3>
+          <p>아래 검증값은 이전에 배포한 v1.0.0 ZIP 파일에만 해당합니다.</p></div>
       </div>
       <div class="checksum">
         <span>SHA-256</span><code id="hash">7c314948d6cfcbeb62669b431f8368a2ba809cb29d8c96968a17524b8f7011d9</code><button data-copy="hash" type="button" aria-label="ZIP 검증값 복사" hidden><svg aria-hidden="true"><use href="#i-copy"/></svg>복사</button>
@@ -228,13 +214,14 @@
       </div>
     </details>
   </div>
+  <div class="wrap fold-end"><a href="#guide">안내 접기 <svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
 </section>
-<section class="paper section save" id="save" aria-labelledby="save-title">
+<section tabindex="-1" class="paper section save" id="save" aria-labelledby="save-title">
   <div class="wrap save-grid">
     <div class="section-title">
       <span class="kicker" lang="en">PASSING THE STORY ON</span>
-      <h2 id="save-title">다음 편으로<br> 이어 가는 길</h2>
-      <p>같은 PC에서는 클라우드 저장을 건너뛰어도 모험을 이어 갈 수 있습니다.</p>
+      <h2 id="save-title">저장과 계승</h2>
+      <p>같은 PC에서는 클라우드 저장을 건너뛰어도 다음 편으로 모험을 이어 갈 수 있습니다.</p>
       <div class="folio" aria-hidden="true"><span>I</span><i></i><span>II</span><i></i><span>III</span><i></i><span>IV</span></div>
     </div>
     <div class="passages">
@@ -247,8 +234,9 @@
       <div class="path-copy"><code id="save-path">%LOCALAPPDATA%\inkle\WKOA032</code><button type="button" data-copy="save-path" aria-label="저장 경로 복사" hidden><svg aria-hidden="true"><use href="#i-copy"/></svg>복사</button></div>
     </div>
   </div>
+  <div class="wrap fold-end"><a href="#guide">안내 접기 <svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
 </section>
-<section class="paper section faq" id="help" aria-labelledby="help-title">
+<section tabindex="-1" class="paper section faq" id="help" aria-labelledby="help-title">
   <div class="wrap">
     <div class="center section-title">
       <span class="kicker" lang="en">FIELD NOTES</span>
@@ -259,6 +247,30 @@
         <div><p>Windows 64비트용 Steam판을 대상으로 합니다. 한 제품만 보유해도 해당 편만 설치할 수 있습니다. 모바일 앱과 macOS는 지원 대상에 포함되지 않습니다.</p>
           <p>확인한 Steam 빌드는 <a href="https://store.steampowered.com/app/411000/">1·2편 1613743</a>, <a href="https://store.steampowered.com/app/445040/">3편 1613745</a>, <a href="https://store.steampowered.com/app/504800/">4편 1613747</a>입니다. 파일이 바뀌는 업데이트가 있으면 호환 여부를 다시 확인해야 합니다.</p></div>
       </details>
+      <details id="books"><summary>각 편은 어떤 이야기인가요?</summary>
+        <div class="stories">
+          <article><h3 id="book-1">1편 · 샤무탄티 구릉지</h3>
+          <p class="edition" lang="en">The Shamutanti Hills</p>
+          <p>아날랜드의 성문 너머로 길이 갈라집니다. 한정된 식량과 금화를 챙겨 샤무탄티 구릉지로 향하세요. 길에서 만나는 사람을 믿을지, 검을 뽑을지, 주문을 걸지는 당신에게 달렸습니다.</p>
+          <p class="translation">지도 위의 깃발부터 주문서의 삽화 속 글씨까지 한글로 읽을 수 있습니다.</p>
+          <a class="store-link" href="https://store.steampowered.com/app/411000/" aria-label="Steam에서 1·2편 합본 보기">Steam에서 1·2편 합본 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a></article>
+          <article><h3 id="book-2">2편 · 함정의 항구도시 카레</h3>
+          <p class="edition" lang="en">Kharé – Cityport of Traps</p>
+          <p>도시로 들어가기는 쉽지만, 북문으로 나가는 일은 다릅니다. 골목의 낙서와 선술집의 소문, 주사위 상대가 무심코 건넨 말 한마디에도 귀를 기울이세요.</p>
+          <p class="translation">말장난과 수수께끼의 단서를 문맥에 맞게 옮겼습니다. 주사위 대국의 짧은 말풍선도 손봤습니다.</p>
+          <a class="store-link" href="https://store.steampowered.com/app/411000/" aria-label="Steam에서 1·2편 합본 보기">Steam에서 1·2편 합본 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a></article>
+          <article><h3 id="book-3">3편 · 일곱 뱀</h3>
+          <p class="edition" lang="en">The Seven Serpents</p>
+          <p>일곱 뱀이 당신의 소식을 전하러 떠났습니다. 황야의 어느 쪽을 먼저 살펴볼까요? 지나온 길조차 시간이 달라지면 전혀 다른 모습으로 나타납니다.</p>
+          <p class="translation">시간과 지형, 소지품에 따라 이어지는 문장을 대조했습니다. 왕의 전갈은 큰 글씨로도 읽을 수 있습니다.</p>
+          <a class="store-link" href="https://store.steampowered.com/app/445040/" aria-label="Steam에서 3편 보기">Steam에서 3편 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a></article>
+          <article><h3 id="book-4">4편 · 왕들의 왕관</h3>
+          <p class="edition" lang="en">The Crown of Kings</p>
+          <p>눈앞에 대마법사의 요새가 있습니다. 경비를 어떻게 지나칠까요? 오래전 배운 주문이나 지난 여정에서 얻은 물건 하나가 왕관에 이르는 길을 열어 줄지도 모릅니다.</p>
+          <p class="translation">앞선 여정에서 가져온 정보와 결말의 갈래를 살폈습니다. 같은 PC에서 3편의 기록을 이어받을 수 있습니다.</p>
+          <a class="store-link" href="https://store.steampowered.com/app/504800/" aria-label="Steam에서 4편 보기">Steam에서 4편 보기 <svg aria-hidden="true"><use href="#i-external"/></svg></a></article>
+        </div>
+      </details>
       <details id="translation"><summary>어디까지 한글로 바뀌나요?</summary>
         <div><p>네 편의 본문, 선택지, 메뉴, 물품과 주사위 대화, 주요 지도 지명과 주문서 삽화의 글씨를 옮겼습니다. 주문의 세 글자 기호와 일부 비문, 로고는 원래 표기를 살렸습니다. 말장난이 필요한 곳은 단서와 답이 한글로 이어지도록 다듬었습니다.</p>
           <p>영문과 한글을 같은 조건에서 조립해 대조하고 실제 게임에서도 표본을 확인했습니다. 특정 조건을 설정한 시험도 포함합니다. 모든 갈래를 처음부터 끝까지 직접 플레이한 것은 아닙니다.</p></div>
@@ -268,7 +280,7 @@
           <p>이동할 곳이 멀리 있으면 마우스 휠로 지도를 확대해 보세요. 3편에서 이미 읽은 왕의 전갈은 한글판 폴더의 ‘전갈 큰 글씨로 보기’로 다시 볼 수 있습니다.</p></div>
       </details>
       <details id="check"><summary>설치 전과 설치 후에 파일을 어떻게 확인하나요?</summary>
-        <div><p>다운로드한 ZIP을 마우스 오른쪽 버튼으로 눌러 ‘경로로 복사’를 선택하세요. PowerShell에서 <code>Get-FileHash -Algorithm SHA256 </code>뒤에 복사한 경로를 붙이고 실행합니다. 결과가 <a href="#download">위의 SHA-256</a>과 같은지 확인하세요. 대소문자는 구분하지 않습니다.</p>
+        <div><p>다운로드한 ZIP을 마우스 오른쪽 버튼으로 눌러 ‘경로로 복사’를 선택하세요. PowerShell에서 <code>Get-FileHash -Algorithm SHA256 </code>뒤에 복사한 경로를 붙이고 실행합니다. 결과가 <a href="#download">v1.0.0의 SHA-256</a>과 같은지 확인하세요. 대소문자는 구분하지 않습니다.</p>
           <p>설치 후에는 설치기의 ‘설치 확인’을 누르고 시작 파일이 들어 있는 폴더를 고르세요. 이 검사는 게임을 실행하거나 저장을 수정하지 않습니다.</p></div>
       </details>
       <details id="errors"><summary>버전이 다르거나 후커를 받을 수 없다고 나와요.</summary>
@@ -290,8 +302,9 @@
       </details>
     </div>
   </div>
+  <div class="wrap fold-end"><a href="#guide">안내 접기 <svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
 </section>
-<section class="report dark" id="report" aria-labelledby="report-title">
+<section tabindex="-1" class="report dark" id="report" aria-labelledby="report-title">
   <div class="wrap report-inside">
     <div>
       <span class="kicker" lang="en">SEND A NOTE</span>
@@ -305,28 +318,56 @@
       <a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/issues">이미 올라온 제보 보기</a>
     </div>
   </div>
+  <div class="wrap fold-end"><a href="#guide">안내 접기 <svg aria-hidden="true"><use href="#i-down"/></svg></a></div>
 </section>
+  </div>
 </main>
 <footer>
   <div class="wrap">
-    <div class="footer-head">
-      <a class="brand" href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#i-compass"/></svg><span>SORCERY!</span></a>
-      <nav aria-label="하단 링크"><a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/releases">패치 기록</a><a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/tree/main/src">설치기 소스</a><a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/blob/main/ThirdParty.txt">사용 도구와 고지</a><a href="#top">맨 위로 ↑</a></nav>
-    </div>
     <p>Steve Jackson의 게임북을 바탕으로 inkle이 만든 <i>Sorcery!</i>의 비공식 한글 패치입니다. 원작의 권리는 해당 권리자에게 있습니다.</p>
-    <p>한글 패치 <a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch">DrownedRaitt</a> 및 검수 참여자 · 글꼴 도구 <a href="https://github.com/psychommuhalo/SorceryFontHook">psychommuhalo</a> · 홈페이지 제목 <a href="assets/songmyung-OFL.txt">송명체 웹용 부분 글꼴</a></p>
-    <p>대표 장면과 편별 사진은 한글 패치를 적용해 직접 촬영한 PC 게임 화면입니다. 일부는 장면을 확인하기 위해 시험용 조건을 설정했습니다.</p>
+    <p class="credits"><span>한글 패치 <a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch">DrownedRaitt</a> 및 검수 참여자</span><span>글꼴 도구 <a href="https://github.com/psychommuhalo/SorceryFontHook">psychommuhalo</a></span><span>홈페이지 제목 <a href="assets/songmyung-OFL.txt">송명체</a></span></p>
+    <p>한글 패치를 적용한 PC판에서 직접 촬영했습니다. 일부 장면은 시험용 저장 파일로 불러왔습니다.</p>
+    <nav aria-label="하단 링크">
+      <a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/blob/main/CHANGELOG.md">패치 기록</a>
+      <a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/tree/main/src">설치기 소스</a>
+      <a href="https://github.com/DrownedRaitt/Sorcery-KR-Patch/blob/main/ThirdParty.txt">사용 도구와 고지</a>
+      <a href="#top">맨 위로 ↑</a>
+    </nav>
   </div>
 </footer>
-<dialog id="viewer" aria-label="확대 화면">
+
+<dialog id="cinema" aria-labelledby="film-name">
+  <div class="cinema-top">
+    <h2 id="film-name"></h2>
+    <button type="button" id="restart">처음부터</button>
+    <button type="button" data-close aria-label="영상 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="screen">
+    <video id="player" aria-labelledby="film-name" controls playsinline preload="none"></video>
+  </div>
+  <div id="neighbors" hidden>
+    <button type="button" id="back-clip" aria-label="이전 장면"><svg aria-hidden="true"><use href="#i-next"/></svg><span>이전</span></button>
+    <p id="film-caption" aria-live="polite"></p>
+    <button type="button" id="next-clip" aria-label="다음 장면"><span>다음</span><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+  </div>
+  <p id="playback-status" role="status" hidden>재생 버튼을 누르거나 <a id="media-link">영상 파일을 직접 열어 주세요.</a></p>
+</dialog>
+<dialog id="paused" aria-labelledby="paused-title">
+  <div class="cinema-top">
+    <h2 id="paused-title">한글 패치 받기</h2>
+    <button type="button" data-close aria-label="배포 안내 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="paused-body">
+    <p>현재 한글 패치 배포를 잠시 중단했습니다.</p>
+    <p>이미 패치를 받았다면 설치 방법과 저장 계승 안내를 확인할 수 있습니다.</p>
+    <div><a href="#install">설치 방법</a><a href="#save">저장과 계승</a></div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="설치 화면 확대">
   <div class="viewer-frame">
-    <div class="viewer-top"><span id="viewer-desc"></span><button type="button" id="viewer-close" aria-label="확대 화면 닫기" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-    <img id="viewer-img" alt="">
-    <div class="viewer-bottom">
-      <button type="button" id="prev" aria-label="이전 화면"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <a id="full-image" href="assets/installer.png" target="_blank" rel="noopener">원본 크기로 열기 ↗</a>
-      <button type="button" id="next" aria-label="다음 화면"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    </div>
+    <div class="viewer-top"><span>한글 패치 설치 화면</span><button type="button" data-close aria-label="확대 화면 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <img id="viewer-img" alt="작품 선택, 글꼴 도구, 한글판 위치가 표시된 설치기 예시">
+    <div class="viewer-bottom"><a href="assets/installer.png" target="_blank" rel="noopener">원본 크기로 열기 ↗</a></div>
   </div>
 </dialog>
 <div class="toast" id="notice" role="status" aria-live="polite" hidden></div>
