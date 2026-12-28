@@ -197,8 +197,10 @@
     video.load();
   }
   function updatePreviewMode() {
-    cancelPreview();
-    document.documentElement.classList.toggle('can-preview', canPreview());
+    // The connection can report new speed estimates while a film is playing.
+    const enabled = canPreview();
+    if (!enabled) cancelPreview();
+    document.documentElement.classList.toggle('can-preview', enabled);
   }
   updatePreviewMode();
   previewMode.addEventListener('change', updatePreviewMode);
