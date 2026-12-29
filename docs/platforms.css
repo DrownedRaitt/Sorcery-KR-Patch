@@ -1,0 +1,157 @@
+/* A single reading order for both editions. Everything above the films also works without JS. */
+.hero-inside{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(28px,4.15vw,56px)}
+.hero h1{font-size:clamp(50px,7.5vw,102px);margin-top:clamp(10px,1vw,17px)}
+.hero-note{margin-top:clamp(13px,1.35vw,20px);font-size:clamp(15px,1.5vw,20px);line-height:1.65}
+.patch-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.1vw,15px);margin-top:clamp(18px,2vw,28px);max-width:464px}
+.patch-choice{display:flex;isolation:isolate;position:relative;align-items:center;gap:clamp(9px,1vw,14px);background:linear-gradient(108deg,#f7dca6,#e9bf80);color:#122e28;text-decoration:none;border-radius:3px;padding:13px clamp(12px,1.35vw,20px);min-height:71px;box-shadow:0 3px 10px #05131040;transition:background .18s,transform .18s}
+.patch-choice:after{content:"";position:absolute;inset:4px;border:1px solid #865e2f70;border-radius:1px;pointer-events:none}
+.patch-choice:hover,.patch-choice:focus-visible{background:linear-gradient(112deg,#ffe8b8,#f5ce8f);transform:translateY(-2px)}
+.patch-choice strong,.patch-choice small{display:block;text-align:left}
+.patch-choice strong{font-size:clamp(16px,1.47vw,19px);line-height:1.27;letter-spacing:-.055em}
+.patch-choice small{font:500 13px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.02em;margin-top:2px;color:#334137}
+.patch-choice svg:first-child{width:clamp(24px,2.48vw,33px);height:auto;aspect-ratio:1;stroke-width:1.75}
+.patch-choice svg:last-child{margin-left:auto;width:16px;height:16px;stroke-width:2}
+.purchase{font-size:clamp(13.5px,1.23vw,15.5px);color:#e5ede0;line-height:1.56;margin-top:15px;max-width:465px;letter-spacing:-.035em;text-wrap:pretty}
+.purchase strong{color:var(--shine);font-weight:700}
+.purchase a,.route-more{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;line-height:1.35;padding:6px 0}
+.purchase a{font-size:.94em;color:var(--brass);margin-top:2px}
+.purchase a:hover,.route-more:hover{text-decoration:underline}
+.purchase a svg,.route-more svg{width:17px;height:17px;stroke-width:1.65;transition:transform .18s}
+.purchase a:hover svg,.route-more:hover svg{transform:translateX(3px)}
+.platform-info{width:min(452px,91vw);max-height:min(90dvh,740px)}
+.platform-info .paused-body{padding:21px 25px 22px}
+.platform-info .paused-body strong{color:var(--white)}
+.platform-info .paused-body a{min-height:44px}
+.platform-info .store-list{display:block;border-top:1px solid var(--gold-line);margin-top:19px}
+.platform-info .store-list a{justify-content:space-between;min-height:48px;padding:6px 4px;border-bottom:1px solid var(--gold-line);text-decoration:none}
+.platform-info .store-list a:hover{background:#eac18611;color:var(--white)}
+.platform-info .store-list svg{width:17px;height:17px}
+.handover{--wash:#f7efd9;background:radial-gradient(ellipse at 73% 25%,#fffae9 3%,#f7eed6 82%);position:relative}
+.crossing{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(24px,4.15vw,56px);padding-block:clamp(40px,4vw,56px) clamp(29px,3vw,43px);position:relative}
+.crossing:after{content:"";position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to right,#bc9d62,#c7af7e);height:1px}
+.handover .kicker{letter-spacing:.17em}
+.route-note h2{font-size:clamp(28px,3.02vw,41px);line-height:1.27;margin:8px 0 13px;letter-spacing:-.065em}
+.route-note p:not(.kicker){max-width:445px;font-size:clamp(15px,1.33vw,17px);line-height:1.76;color:#344c43;text-wrap:pretty}
+.route-note strong{font-weight:700;color:#153e35;display:inline-block}
+.route-note p.cloud-rule{margin-top:7px}
+.route-more{font-size:clamp(14px,1.22vw,16px);margin-top:10px;color:#795222;min-height:38px}
+#itinerary{min-width:0;text-align:center;--stop:82px;--rise:50px}
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 19px}
+.chapter{display:flex;flex-direction:column;align-items:center;min-width:0;gap:6px}
+.landscape{display:block;width:min(94%,116px);height:auto;aspect-ratio:120 / 72;stroke-linejoin:round;color:#365b4d}
+.chapter-book{display:block;font:700 17px/1.28 "Batang",serif;color:#163a32}
+.route-network{display:grid;grid-template-columns:var(--stop) repeat(3,minmax(0,1fr) var(--stop));align-items:center;width:calc(75% + var(--stop));margin-inline:auto}
+.station{display:grid;gap:calc(var(--rise) - 24px);min-width:0}
+.station span{display:flex;align-items:center;justify-content:center;gap:6px;font:700 15px/24px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;white-space:nowrap;color:#164539;letter-spacing:-.04em}
+.station svg{width:20px;height:20px;stroke-width:1.9}
+.route-segment{display:block;width:100%;height:var(--rise);min-width:0;overflow:visible;stroke:#997238;stroke-width:1.55;stroke-linecap:round}
+.route-segment line{vector-effect:non-scaling-stroke}
+@media(max-width:1060px){
+  #itinerary{--stop:73px;--rise:44px}
+  .station span{font-size:14px;gap:4px}
+  .station svg{width:17px;height:17px}
+}
+@media(max-width:890px) and (min-width:781px),(max-width:540px){
+  #itinerary{--stop:56px;--rise:36px}
+  .station svg{display:none}
+  .route-segment{stroke-width:1.4}
+  .chapters{margin-bottom:12px}
+}
+@media(max-width:400px){
+  #itinerary{--stop:49px;--rise:34px}
+  .station span{font-size:13px}
+  .route-segment{stroke-width:1.3}
+}
+
+.gallery{padding-top:clamp(28px,3.15vw,44px);background:linear-gradient(#f7efd9,#faf5e7 33%,#f7eed8)}
+.install-pick{display:flex;justify-content:flex-start;gap:12px;margin:0 0 31px}
+.install-pick button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 22px;min-height:46px;border:1px solid var(--gold-line);border-radius:3px;font-weight:600;font-size:16px;color:var(--shine)}
+.install-pick button[aria-pressed=true]{color:var(--night);background:var(--shine)}
+.install .section-title{margin-bottom:24px}
+.guide-sheet{display:grid;grid-template-columns:1fr 1.38fr;gap:60px;align-items:start;padding:28px 0 36px;border-top:1px solid var(--gold-line)}
+.guide-sheet p{color:var(--soft);font-size:16px;line-height:1.75;margin:10px 0 0}
+.guide-sheet .route-more{color:var(--shine)}
+.guide-sheet h3{font-size:21px}
+.legacy div{max-width:none;padding-bottom:0}
+.legacy .steps-area{padding:26px 0}
+.legacy .download-box{margin:15px 0 30px;padding:26px 32px}
+.pairs{display:flex;gap:10px;flex-wrap:wrap}
+.pairs span{color:var(--teal);border-block:1px solid #b7a783;font-weight:700;padding:.35em .3em;font-size:15px}
+.cloud-how{margin:17px 0 15px 22px;color:#3e5047}
+.cloud-how li{padding-left:4px;margin-bottom:7px}
+.passages .cloud-limits,.passages .mobile-status{font-size:14px;color:#704921}
+.passages .mobile-status{padding-left:13px;border-left:2px solid #a47c4d}
+#save .route-more{margin-top:23px}
+@media(max-width:1140px){
+  #nav{gap:1.55vw}
+  .patch-choice svg:last-child{display:none}
+  .patch-choice{justify-content:center;gap:9px;min-height:65px;padding:10px 9px}
+  .patch-choice strong{font-size:16px}
+  .patch-choice small{font-size:12px}
+}
+@media(max-width:960px){
+  .hero-inside{gap:3.65vw;padding-block:3.8vw 4.3vw}
+  .patch-choice strong{font-size:14px}
+  .patch-choice{min-height:59px;gap:7px}
+  .patch-choice svg:first-child{width:21px}
+  .patch-choice small{font-size:11px}
+  .hero-note{font-size:clamp(13.5px,1.67vw,16px)}
+  .purchase{font-size:13px;margin-top:10px}
+  .hero .kicker{font-size:10.5px}
+  .route-note h2{font-size:clamp(24px,3.1vw,29px)}
+  .route-note p:not(.kicker){font-size:14px}
+  .crossing{gap:3.6vw}
+  .chapter-book{font-size:14px}
+  .guide-sheet{gap:32px}
+}
+@media(max-width:860px){
+  #nav{gap:1.12vw}
+  .header-inside{gap:1.35vw;font-size:12px}
+}
+@media(max-width:780px){
+  #nav{gap:0 22px}
+  .header-inside{font-size:14px;gap:14px}
+  .hero-inside{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);padding:30px 0}
+  .patch-choice svg:first-child{width:19px}
+  .patch-choices{gap:8px}
+  .patch-choice{padding-inline:7px;gap:5px}
+  .patch-choice strong{font-size:13px}
+  .crossing{grid-template-columns:1fr;gap:14px;text-align:center}
+  .route-note .kicker{justify-content:center;gap:10px}
+  .route-note .kicker:after{content:"";width:36px;height:1px;background:currentColor;opacity:.68}
+  .route-note p:not(.kicker){margin:auto;text-wrap:balance}
+  .route-note h2{margin:7px 0 9px;font-size:clamp(23px,4.7vw,32px)}
+  .route-more{margin-top:5px}
+  #itinerary{border-top:1px solid #bfac835c;padding-top:16px}
+  .guide-sheet,.legacy .steps-area{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .hero-inside{display:flex;flex-direction:column;gap:15px;padding:24px 0 34px}
+  .hero h1{font-size:clamp(35px,11.7vw,61px);margin:7px 0 0}
+  .hero-copy{width:100%}
+  .patch-choices{margin:16px auto 0;gap:10px;max-width:425px}
+  .patch-choice{gap:8px;min-height:60px}
+  .patch-choice strong{font-size:clamp(14px,3.85vw,17px)}
+  .patch-choice svg:first-child{width:23px}
+  .patch-choice small{margin-top:1px;font-size:11.5px}
+  .purchase{margin:11px auto 0;max-width:390px;font-size:13.5px;text-wrap:balance}
+  .purchase a{min-height:36px;margin-top:1px}
+  .hero-note{font-size:clamp(13.5px,3.7vw,17px);margin-top:9px}
+  .crossing{padding:36px 0 25px;gap:9px}
+  .handover .kicker{font-size:10.5px}
+  .chapter{gap:4px}
+  .install-pick button{flex:1;padding-inline:4px}
+  .guide-sheet{padding-top:20px;gap:24px}
+  .guide-sheet p{font-size:15px}
+  .guide-sheet h3{font-size:19px}
+  .legacy .download-box{padding:22px 17px}
+  .legacy summary{font-size:16px}
+  .route-note p:not(.kicker){max-width:360px}
+  .platform-info .paused-body{padding:17px}
+}
+@media(max-width:365px){
+  .patch-choice{gap:5px}
+  .patch-choice strong{font-size:13.5px}
+  .patch-choice svg:first-child{width:19px}
+}
+@media(prefers-reduced-motion:reduce){.patch-choice:hover,.patch-choice:focus-visible,.purchase a:hover svg,.route-more:hover svg{transform:none}}

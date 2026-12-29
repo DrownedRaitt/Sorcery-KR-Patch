@@ -48,6 +48,22 @@
   });
   matchMedia('(max-width:780px)').addEventListener('change', () => setMenu(false));
 
+  // Keep the last platform when opening the installation guide again.
+  const tabs = all('[data-platform]');
+  let selectedPlatform='pc';
+  function switchPlatform(device) {
+    const name = device === 'mobile' ? 'mobile' : 'pc';
+    selectedPlatform=name;
+    for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.platform===name));
+    for (const panel of all('[data-instructions]')) panel.hidden=panel.dataset.instructions!==name;
+  }
+  for (const tab of tabs) tab.addEventListener('click',()=>{
+    switchPlatform(tab.dataset.platform);
+    if(location.hash!=='#'+tab.dataset.platform) history.replaceState(null,'','#'+tab.dataset.platform);
+  });
+  switchPlatform('pc');
+
+
   // Internal links keep their original hashes, including links to individual FAQ answers.
   const guideLinks = links.filter(a => guides.some(g => a.hash === '#' + g.id));
   function setGuide(section) {
@@ -65,13 +81,15 @@
     const hash = location.hash.slice(1);
     const target = document.getElementById(hash);
     const section = target?.closest('#guides > section');
+    if (section?.id === 'install') switchPlatform(target.closest('[data-instructions]')?.dataset.instructions || selectedPlatform);
     setGuide(section);
     if (!target) return;
     let point = target;
     if (section) {
       const detail = target.closest('details');
       if (detail) detail.open = true;
-      if (section === target) point = one('#guide');
+      if (section === target || target.matches('[data-instructions]')) point = one('#guide');
+      if (detail && target!==detail) point=detail;
       if (!initial) (detail ? one('summary',detail) : section).focus({preventScroll:true});
     } else if (target.id === 'guide' && !initial) {
       one('.quick a').focus({preventScroll:true});
@@ -80,10 +98,11 @@
   }
   for (const a of links) a.addEventListener('click', e => {
     if (!plain(e) || e.defaultPrevented) return;
-    if (a.id === 'get-patch' && useDialogs) return;
+    if (a.dataset.modal && useDialogs) return;
     const target = document.getElementById(a.hash.slice(1));
     if (!target) return;
     if (a.closest('dialog')?.open) dismiss(a.closest('dialog'));
+    if (target.closest('#install')) switchPlatform(target.closest('[data-instructions]')?.dataset.instructions || selectedPlatform);
     setMenu(false);
     if (a.closest('.quick') && !target.hidden) {
       e.preventDefault();
@@ -163,13 +182,17 @@
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dismiss(dialog);
     });
   }
-  const download = one('#get-patch');
-  download.setAttribute('aria-haspopup','dialog');
-  download.addEventListener('click', e => {
-    if (!plain(e)) return;
-    e.preventDefault();
-    show(one('#paused'), download);
-  });
+for (const link of all('[data-modal]')) {
+    const dialog=document.getElementById(link.dataset.modal);
+    link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-controls',dialog.id);
+    link.addEventListener('click',e=>{
+      if (!plain(e)) return;
+      e.preventDefault();
+      show(dialog,link);
+    });
+  }
+
   const installImage = one('.installer-art .zoom');
   installImage.setAttribute('aria-haspopup','dialog');
   installImage.addEventListener('click', e => {
