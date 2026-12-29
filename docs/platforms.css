@@ -28,7 +28,7 @@
 .platform-info .store-list svg{width:17px;height:17px}
 .handover{--wash:#f7efd9;background:radial-gradient(ellipse at 73% 25%,#fffae9 3%,#f7eed6 82%);position:relative}
 .crossing{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:center;gap:clamp(24px,4.15vw,56px);padding-block:clamp(40px,4vw,56px) clamp(29px,3vw,43px);position:relative}
-.crossing:after{content:"";position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to right,#bc9d62,#c7af7e);height:1px}
+.crossing:after{content:"";position:absolute;top:0;left:0;right:0;background:linear-gradient(to right,#bc9d62,#c7af7e);height:1px}
 .handover .kicker{letter-spacing:.17em}
 .route-note h2{font-size:clamp(28px,3.02vw,41px);line-height:1.27;margin:8px 0 13px;letter-spacing:-.065em}
 .route-note p:not(.kicker){max-width:445px;font-size:clamp(15px,1.33vw,17px);line-height:1.76;color:#344c43;text-wrap:pretty}
@@ -63,7 +63,7 @@
   .route-segment{stroke-width:1.3}
 }
 
-.gallery{padding-top:clamp(28px,3.15vw,44px);background:linear-gradient(#f7efd9,#faf5e7 33%,#f7eed8)}
+.gallery{padding-top:clamp(36px,4vw,56px);background:linear-gradient(#f7efd9,#faf5e7 33%,#f7eed8)}
 .install-pick{display:flex;justify-content:flex-start;gap:12px;margin:0 0 31px}
 .install-pick button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 22px;min-height:46px;border:1px solid var(--gold-line);border-radius:3px;font-weight:600;font-size:16px;color:var(--shine)}
 .install-pick button[aria-pressed=true]{color:var(--night);background:var(--shine)}
